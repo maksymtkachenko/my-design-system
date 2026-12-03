@@ -3,6 +3,7 @@ import type { Preview } from '@storybook/react-vite';
 import '@fontsource/inter/600.css';
 import '@mds/react/styles.css';
 import '../apps/docs/src/styles.css';
+import { PlatformNotice } from '../apps/docs/src/PlatformReference';
 const preview: Preview = {
   initialGlobals: { surface: 'black' },
   globalTypes: {
@@ -13,13 +14,14 @@ const preview: Preview = {
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },
-    options: { storySort: { order: ['Foundations', ['Design tokens', 'Icons'], 'Components'] } },
+    options: { storySort: { order: ['Foundations', ['Design tokens', 'Icons'], 'Web', ['Overview', 'Components', 'Patterns'], 'App', ['Overview', 'Components', 'Patterns'], 'TV', ['Overview', 'Components', 'Patterns']] } },
     backgrounds: { disable: true },
   },
   decorators: [(Story, context) => {
     const [globals, updateGlobals] = useGlobals();
-    if (context.parameters.foundation) return <Story />;
+    if (context.parameters.foundation) return <><PlatformNotice storyId={context.id} /><Story /></>;
     return <div>
+    <PlatformNotice storyId={context.id} />
     <label className="preview-background-control">Preview background
       <select aria-label="Preview background" value={globals.surface} onChange={event => updateGlobals({ surface: event.target.value })}>
         <option value="black">Black</option><option value="white">White</option>

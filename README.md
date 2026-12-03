@@ -19,6 +19,14 @@ npm run dev
 
 Open http://127.0.0.1:6006 for Storybook. `npm run dev` (or `npm run storybook`) builds the workspace packages and starts Storybook. `npm run build` generates packages and the static Storybook in `apps/docs/dist`. On CI, Playwright installs Chrome before the browser test.
 
+## Storybook platforms
+
+The catalog has four roots: **Foundations**, **Web**, **App**, and **TV**. Shared tokens and icons remain in Foundations. Each platform has an Overview with its Figma library, implementation coverage, and pattern status.
+
+Web Button is a React implementation. App Icon Button, Play Pause, and Rewind are browser interaction demos implemented in React, not native components. The App overview links to the separate React Native Button, which is type-checked but still needs device validation. TV has a pending-coverage page until its library is registered and components are implemented. No TV file key or code coverage is inferred from the folder name.
+
+Existing component story IDs are explicitly preserved so previously shared Storybook links continue to work. Platform grouping follows the intended design experience; the implementation language and validation status are documented separately.
+
 ## Packages
 
 | Package | Purpose |

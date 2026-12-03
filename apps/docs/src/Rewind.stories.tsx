@@ -3,7 +3,8 @@ import { fn } from 'storybook/test';
 import { Rewind } from '@mds/react';
 
 const meta = {
-  title: 'Components/Rewind',
+  id: 'components-rewind',
+  title: 'App/Components/Rewind',
   component: Rewind,
   tags: ['autodocs'],
   args: { direction: 'forward', size: 'small', disabled: false, onClick: fn() },

@@ -3,7 +3,7 @@ import { IconButton } from '@mds/react';
 import { iconOptions, iconLabel, PreviewIcon } from './IconCatalog';
 import { ComponentGuidelines } from './Reference';
 const meta = {
-  title: 'Components/Icon Button', component: IconButton, tags: ['autodocs'],
+  id: 'components-icon-button', title: 'App/Components/Icon Button', component: IconButton, tags: ['autodocs'],
   args: { label: 'Cast', disabled: false, icon: null, iconId: '444-6376' },
   argTypes: { icon: { control: false }, iconId: { control: { type: 'select', labels: Object.fromEntries(iconOptions.map(icon => [icon.id, `${iconLabel(icon)} (${icon.size} px) · ${icon.id}`])) }, options: iconOptions.map(icon => icon.id), description: 'All 870 authored icons; color adapts to the preview background.' }, onClick: { action: 'activated' } },
   render: ({ iconId, ...args }, context) => {

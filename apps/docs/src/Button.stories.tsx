@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@mds/react';
 import { ComponentGuidelines } from './Reference';
 const meta = {
-  title: 'Components/Button', component: Button, tags: ['autodocs'],
+  id: 'components-button', title: 'Web/Components/Button', component: Button, tags: ['autodocs'],
   args: { label: 'Test action', variant: 'primary', size: 'large', loading: false, disabled: false },
   argTypes: { variant: { control: 'select', options: ['primary','secondary','tertiary','tertiary-mono'] },
     size: { control: 'select', options: ['large','small'] },

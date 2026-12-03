@@ -2,6 +2,8 @@
 
 ## Library registration
 
+Storybook now separates Foundations, Web, App, and TV. Existing component story IDs remain stable. App playback controls and Icon Button are React browser previews; they do not imply React Native coverage. The native Button is documented separately on App / Overview. TV library registration and implementation are pending; its overview does not claim a registered Figma file or any implemented component. Platform overview links are read from libraries.json.
+
 All four user-provided Figma files have been inspected and registered in libraries.json. This is an explicit source manifest, not a global file-to-repository sync.
 
 | Area | Initial coverage | Pending |

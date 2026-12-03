@@ -1,5 +1,30 @@
 import { test, expect } from '@playwright/test';
 
+test('platform catalog preserves shared links and distinguishes implementation coverage', async ({ page, request }) => {
+  const response = await request.get('/index.json');
+  expect(response.ok()).toBe(true);
+  const { entries } = await response.json();
+  expect(entries['components-button--default'].title).toBe('Web/Components/Button');
+  expect(entries['components-play-pause--default'].title).toBe('App/Components/Play Pause');
+  expect(entries['components-rewind--forward'].title).toBe('App/Components/Rewind');
+  expect(entries['components-icon-button--default'].title).toBe('App/Components/Icon Button');
+  for (const title of ['Foundations/Design tokens', 'Web/Overview', 'App/Overview', 'TV/Overview']) {
+    expect(Object.values(entries).some(entry => entry.title === title)).toBe(true);
+  }
+  await page.goto('/iframe.html?id=components-play-pause--default&viewMode=story');
+  const notice = page.getByRole('complementary', { name: 'Platform and implementation status' });
+  await expect(notice.getByText('React interaction demo', { exact: true })).toBeVisible();
+  await expect(notice.getByRole('link', { name: 'Figma App library' })).toHaveAttribute('href', /Gteyfh2uDgJ4phtbEIy85X\?node-id=6526-510$/);
+  await page.goto('/iframe.html?id=app-overview--reference&viewMode=story');
+  await expect(page.getByRole('heading', { name: 'Button — React Native, type-checked only' })).toBeVisible();
+  await page.getByRole('link', { name: 'Open Rewind', exact: true }).click();
+  await expect(page).toHaveURL(/path=\/story\/components-rewind--forward/);
+  await expect(page.frameLocator('#storybook-preview-iframe').getByRole('button', { name: /forward/i })).toBeVisible();
+  await page.goto('/iframe.html?id=tv-overview--reference&viewMode=story');
+  await expect(page.getByText(/TV library registration is pending/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open Figma TV library' })).toHaveCount(0);
+});
+
 test('Storybook navigation, controls, docs and icon catalog are available', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
