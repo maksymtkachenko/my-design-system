@@ -5,7 +5,7 @@ import { TVButton } from '@mds/react';
 const meta = {
   title: 'TV/Components/Button', component: TVButton, tags: ['autodocs'],
   args: { label: 'Button', disabled: false, onClick: fn() },
-  parameters: { docs: { description: { component: 'TV Button from Figma 8518:1276. Height 70 px; horizontal padding 32 px; radius 6 px; Plus Jakarta Sans Medium 28 px. Focus uses the authored blue gradient, press adds a 34% black overlay, and disabled applies 35% opacity with an inside 2 px white stroke. Use keyboard focus, Enter, or Space to activate. The consuming TV application manages directional navigation and remote-event integration; physical TV validation is pending. Load Plus Jakarta Sans at weight 500 in the consumer.' } } },
+  parameters: { docs: { description: { component: 'TV Button from Figma 8518:1276. Height 70 px; horizontal padding 32 px; radius 6 px; Plus Jakarta Sans Medium 28 px. Focus uses the authored blue gradient, press adds a 34% black overlay, and disabled applies 35% opacity with an inside 2 px white stroke. Activation animates the pressed overlay in over 100 ms and out over 150 ms while retaining keyboard focus. Repeated activation restarts the feedback; reduced motion skips it. Use keyboard focus, Enter, or Space to activate. The consuming TV application manages directional navigation and remote-event integration; physical TV validation is pending. Load Plus Jakarta Sans at weight 500 in the consumer.' } } },
 } satisfies Meta<typeof TVButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

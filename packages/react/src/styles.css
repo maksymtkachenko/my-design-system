@@ -1,6 +1,8 @@
 @import '@mds/tokens/styles.css';
 
 .mds-tv-button {
+  position: relative;
+  isolation: isolate;
   appearance: none;
   box-sizing: border-box;
   display: inline-flex;
@@ -18,13 +20,25 @@
   white-space: nowrap;
   cursor: pointer;
 }
+.mds-tv-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--mds-tv-button-pressed-overlay);
+  opacity: 0;
+  pointer-events: none;
+}
+.mds-tv-button__label { position: relative; z-index: 1; }
 .mds-tv-button:enabled:focus {
   outline: none;
   background: var(--mds-tv-button-background-focused);
 }
 .mds-tv-button:enabled:active {
-  background: var(--mds-tv-button-pressed-overlay), var(--mds-tv-button-background-focused);
+  background: var(--mds-tv-button-background-focused);
 }
+.mds-tv-button:enabled:active::before { opacity: 1; }
 .mds-tv-button:disabled {
   opacity: var(--mds-tv-button-opacity-disabled);
   box-shadow: inset 0 0 0 var(--mds-tv-button-stroke-disabled) var(--mds-color-content-primary-inverse);

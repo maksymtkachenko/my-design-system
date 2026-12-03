@@ -49,3 +49,5 @@ Figma rejected publication because this library requires an Organization or Ente
 ## Rewind
 
 React Rewind implements App component 6528:555 in both sizes and directions with the four original SVG assets. Each activation plays one 400 ms cycle from 6529:43. The backward variant mirrors the authored clockwise rotation. Reduced motion skips the animation.
+
+TV Button activation feedback: a 100 ms press and 150 ms release animate the background overlay without dimming the label. Durations are shared tokens. Focus is retained, repeated activation cancels and restarts feedback, and reduced motion skips the animation. This timing is an explicit product behavior requested after the Figma implementation.
