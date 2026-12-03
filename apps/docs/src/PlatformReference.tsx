@@ -5,6 +5,7 @@ const repository = 'https://github.com/maksymtkachenko/my-design-system/blob/mai
 const libraryUrl = (library: string) => libraries.libraries.find(item => item.library === library)?.url;
 
 const componentCoverage = [
+  { id: 'tv-components-button', platform: 'TV', name: 'Button', status: 'React implementation; TV device validation pending', source: 'packages/react/src/tv/TVButton.tsx', library: 'tv', node: '8518-1276', note: 'TV design with browser-driven focus and press states. Directional remote navigation belongs to the consuming TV application; physical TV validation is pending.' },
   { id: 'components-button', platform: 'Web', name: 'Button', status: 'Implemented in React', source: 'packages/react/src/Button.tsx', library: 'web', node: '475-66', note: 'Browser implementation with mouse, keyboard, focus, loading, and disabled states.' },
   { id: 'components-icon-button', platform: 'App', name: 'Icon Button', status: 'React interaction demo', source: 'packages/react/src/components/IconButton.tsx', library: 'app', note: 'Browser preview of a touch-oriented interaction. React Native implementation is not available; the exact Figma component mapping is not registered.' },
   { id: 'components-play-pause', platform: 'App', name: 'Play Pause', status: 'React interaction demo', source: 'packages/react/src/components/PlayPause.tsx', library: 'app', node: '6526-510', note: 'App design rendered in React for browser review. React Native implementation and device validation are pending.' },

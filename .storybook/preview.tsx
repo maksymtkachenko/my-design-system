@@ -1,6 +1,7 @@
 import { useGlobals } from 'storybook/preview-api';
 import type { Preview } from '@storybook/react-vite';
 import '@fontsource/inter/600.css';
+import '@fontsource/plus-jakarta-sans/500.css';
 import '@mds/react/styles.css';
 import '../apps/docs/src/styles.css';
 import { PlatformNotice } from '../apps/docs/src/PlatformReference';

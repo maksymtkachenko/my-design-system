@@ -2,9 +2,9 @@
 
 ## Library registration
 
-Storybook now separates Foundations, Web, App, and TV. Existing component story IDs remain stable. App playback controls and Icon Button are React browser previews; they do not imply React Native coverage. The native Button is documented separately on App / Overview. TV library registration and implementation are pending; its overview does not claim a registered Figma file or any implemented component. Platform overview links are read from libraries.json.
+Storybook separates Foundations, Web, App, and TV. Existing component story IDs remain stable. App playback controls and Icon Button are React browser previews; they do not imply React Native coverage. The native Button is documented separately on App / Overview. TV Button is implemented in React; physical TV validation and remote-navigation integration are pending. Platform overview links are read from libraries.json.
 
-All four user-provided Figma files have been inspected and registered in libraries.json. This is an explicit source manifest, not a global file-to-repository sync.
+Five user-provided Figma files are registered in libraries.json. This is an explicit source manifest, not a global file-to-repository sync.
 
 | Area | Initial coverage | Pending |
 | --- | --- | --- |
@@ -12,6 +12,11 @@ All four user-provided Figma files have been inspected and registered in librari
 | Iconography | 870 original SVG exports from the Icons page, with 16, 24, and 32 px variants in the reference site and Icon Button picker | Code Connect templates; pictograms and illustrations |
 | Web | Button: both sizes, all four variants, default/hover/pressed/loading; platform focus and disabled behavior | Alert, Button Pill, Button Icon, Button Group, Button Group Pill, Checkbox, Help Text, Input, Radio, Row, standalone Spinner |
 | App | Button: both sizes, all four variants, default/pressed/loading; native press and disabled behavior | Alert, Button Pill, Button Icon, Button Group, Button Group Pill, Checkbox, Help Text, Input, Row, Radio, standalone Spinner, Sticky Button, System |
+| TV | Button 8518:1276: Default, Focused, Pressed, Disabled in React; local Plus Jakarta Sans Medium | Other components, physical TV validation, directional navigation and device-specific remote integration |
+
+## TV Button
+
+Source: [TV Button 8518:1276](https://www.figma.com/design/VcHiHVsMNbOJF3SkXeBbbw?node-id=8518-1276). Implemented as `TVButton` in `packages/react/src/tv/TVButton.tsx`, separately from Web Button. Design context and screenshot specify 70 px height, 32 px horizontal padding, 6 px radius, Plus Jakarta Sans Medium 28 px, translucent default fill, focused gradient, 34% black pressed overlay, and disabled 35% opacity with an inside 2 px white stroke. No image or SVG assets occur in this component. Figma values are recorded in the TV Button token group; the inverse text color reuses the existing semantic token. Native button focus, Enter/Space activation, and disabled semantics drive runtime states. Static Storybook swatches show all four authored states without adding a public state prop. No TV Code Connect mapping or device validation is claimed.
 
 ## Initial approved Code Connect targets
 

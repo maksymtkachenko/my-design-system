@@ -23,6 +23,13 @@
       "status": "registered; initial Button coverage only"
     },
     {
+      "library": "tv",
+      "fileKey": "VcHiHVsMNbOJF3SkXeBbbw",
+      "url": "https://www.figma.com/design/VcHiHVsMNbOJF3SkXeBbbw",
+      "target": "packages/react/src/tv",
+      "status": "registered; Button 8518:1276 implemented in React; TV device validation pending"
+    },
+    {
       "library": "web",
       "fileKey": "fSby1O6rPTvFRZkdN6ie6I",
       "url": "https://www.figma.com/design/fSby1O6rPTvFRZkdN6ie6I",

@@ -1,5 +1,40 @@
 @import '@mds/tokens/styles.css';
 
+.mds-tv-button {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: var(--mds-tv-button-height);
+  padding: 0 var(--mds-tv-button-padding-inline);
+  border: 0;
+  border-radius: var(--mds-tv-button-radius);
+  background: var(--mds-tv-button-background-default);
+  color: var(--mds-color-content-primary-inverse);
+  font: var(--mds-tv-button-weight) var(--mds-tv-button-size) / var(--mds-tv-button-line-height) var(--mds-font-tv), sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mds-tv-button:enabled:focus {
+  outline: none;
+  background: var(--mds-tv-button-background-focused);
+}
+.mds-tv-button:enabled:active {
+  background: var(--mds-tv-button-pressed-overlay), var(--mds-tv-button-background-focused);
+}
+.mds-tv-button:disabled {
+  opacity: var(--mds-tv-button-opacity-disabled);
+  box-shadow: inset 0 0 0 var(--mds-tv-button-stroke-disabled) var(--mds-color-content-primary-inverse);
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .mds-tv-button { border: 2px solid ButtonText; }
+  .mds-tv-button:enabled:focus { outline: 3px solid Highlight; outline-offset: 3px; }
+}
+
 .mds-button {
   --mds-button-bg: var(--mds-color-background-brand);
   --mds-button-fg: var(--mds-color-content-primary-inverse);

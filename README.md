@@ -23,7 +23,7 @@ Open http://127.0.0.1:6006 for Storybook. `npm run dev` (or `npm run storybook`)
 
 The catalog has four roots: **Foundations**, **Web**, **App**, and **TV**. Shared tokens and icons remain in Foundations. Each platform has an Overview with its Figma library, implementation coverage, and pattern status.
 
-Web Button is a React implementation. App Icon Button, Play Pause, and Rewind are browser interaction demos implemented in React, not native components. The App overview links to the separate React Native Button, which is type-checked but still needs device validation. TV has a pending-coverage page until its library is registered and components are implemented. No TV file key or code coverage is inferred from the folder name.
+Web Button is a React implementation. App Icon Button, Play Pause, and Rewind are browser interaction demos implemented in React, not native components. The App overview links to the separate React Native Button, which is type-checked but still needs device validation. TV contains a separate React `TVButton` with the four Figma states; physical TV validation and device-specific remote navigation are pending.
 
 Existing component story IDs are explicitly preserved so previously shared Storybook links continue to work. Platform grouping follows the intended design experience; the implementation language and validation status are documented separately.
 
@@ -47,6 +47,9 @@ Each package is private and unpublished. These names currently resolve inside th
 | Iconography | [FDS.Iconography](https://www.figma.com/design/b9upztxn5UwuO2o2JsHmgV) | `packages/icons` |
 | App | [FDS.Components.App](https://www.figma.com/design/Gteyfh2uDgJ4phtbEIy85X) | `packages/react-native` |
 | Web | [FDS.Components.Web](https://www.figma.com/design/fSby1O6rPTvFRZkdN6ie6I) | `packages/react` |
+| TV | [FDS.Components.TV](https://www.figma.com/design/VcHiHVsMNbOJF3SkXeBbbw) | `packages/react/src/tv` |
+
+TV consumers import `TVButton` from `@mds/react` and the shared stylesheet. Load Plus Jakarta Sans at weight 500 (the Storybook bundles it locally). The component uses native button focus, Enter/Space activation, and disabled behavior. The consuming TV app supplies directional focus navigation and remote-event integration.
 
 Machine-readable references live in [figma/libraries.json](figma/libraries.json). See [coverage](figma/coverage.md) for implemented and pending work. Registering a library does not convert every component or synchronize subsequent edits automatically.
 

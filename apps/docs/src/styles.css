@@ -1,5 +1,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #222836; background: #fff; }
+.tv-button-states { display: grid; gap: 20px; padding: 20px; background: #1e1e1e; }
+.tv-state-example[data-preview-state='focused'] .mds-tv-button:enabled {
+  background: var(--mds-tv-button-background-focused);
+}
+.tv-state-example[data-preview-state='pressed'] .mds-tv-button:enabled {
+  background: var(--mds-tv-button-pressed-overlay), var(--mds-tv-button-background-focused);
+}
 .platform-notice { padding: 16px 20px; border-bottom: 1px solid #d2d6e2; background: #f4f6fa; }
 .platform-notice > div, .platform-notice nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .platform-status { padding: 3px 9px; border: 1px solid #bac7e1; border-radius: 6px; font-size: 14px; }

@@ -21,8 +21,8 @@ test('platform catalog preserves shared links and distinguishes implementation c
   await expect(page).toHaveURL(/path=\/story\/components-rewind--forward/);
   await expect(page.frameLocator('#storybook-preview-iframe').getByRole('button', { name: /forward/i })).toBeVisible();
   await page.goto('/iframe.html?id=tv-overview--reference&viewMode=story');
-  await expect(page.getByText(/TV library registration is pending/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open Figma TV library' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Open Figma TV library' })).toHaveAttribute('href', 'https://www.figma.com/design/VcHiHVsMNbOJF3SkXeBbbw');
+  await expect(page.getByRole('link', { name: 'Open Button', exact: true })).toHaveAttribute('href', './?path=/story/tv-components-button--default');
 });
 
 test('Storybook navigation, controls, docs and icon catalog are available', async ({ page }) => {
