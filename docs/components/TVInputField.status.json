@@ -1,0 +1,18 @@
+{
+  "status": "v1_browser_verified",
+  "implementation": "packages/react/src/tv/TVInputField.tsx",
+  "schemaVersion": 1,
+  "component": "TVInputField",
+  "verification": {
+    "browser": "passed",
+    "physicalTV": "pending",
+    "lastVerified": "2026-12-03"
+  },
+  "source": {
+    "nodeId": "8554:697",
+    "fileKey": "VcHiHVsMNbOJF3SkXeBbbw"
+  },
+  "contractVersion": "1.0.0",
+  "integrationGuide": "docs/components/TVKeyboardForm.md",
+  "behaviorSpecification": "docs/components/TVInputField.md"
+}

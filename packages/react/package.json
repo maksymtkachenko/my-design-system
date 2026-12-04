@@ -3,13 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "files": ["dist"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
-  "dependencies": { "@mds/tokens": "0.1.0", "@mds/icons": "0.1.0" },
-  "peerDependencies": { "react": "^19.3.0", "react-dom": "^19.3.0" },
-  "devDependencies": { "react": "19.3.1", "react-dom": "19.3.1" }
+  "dependencies": {
+    "@mds/icons": "0.1.0",
+    "@mds/tokens": "0.1.0",
+    "motion": "14.14.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
 }

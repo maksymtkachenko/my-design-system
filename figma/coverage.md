@@ -1,5 +1,15 @@
 # Migration and connection coverage
 
+## Email screen components
+
+`TVInputField` is implemented from TV motion frame 8554:697. The first 7.5% of its 2000 ms timeline is the 150 ms Default-to-Focused transition: border 0 → 4 px, background rgba(255,255,255,.12) → transparent, easing [.5,0,.5,1]; label scale 1.5 → 1, x 14.5 → 0, y 18 → 0 with linear easing. Actual focus drives that transition and blur reverses it; the reference's looping preview is not replayed repeatedly while focused. A nonempty value keeps the label raised. The actual HTML input supplies the caret and email keyboard hint. Reduced motion uses static states.
+
+`TVCheckbox` composes the original 36 × 36 checked SVG from Email Screen 72:58 / Checkbox Item 97:227 with a native controlled checkbox. Unchecked and keyboard-focus visuals are implementation additions. Both components are exported from @mds/react and used by the Onboarding consumer, without duplicated component implementations. No native Android Gboard implementation or TV-device validation is claimed.
+
+## Navigation Hint
+
+`NavigationHint` implements the Navigation Hint component (104:406), inspected through its instance [104:472](https://www.figma.com/design/zJgkYxTURYMKRkXpZ5YWMB?node-id=104-472). Motion is scoped to the two chevrons of that instance. This design source is the prototype file, not the TV library. Both original 42 × 42 SVG assets are preserved in `packages/icons/assets/tv-explore-chevron-*.svg`. The 32 × 32 icon slot keeps the authored -5 px horizontal offsets and -10 px upper-chevron offset. Text is Plus Jakarta Sans Regular 24/36, secondary inverse #e5e5e5, with a 10 px gap. Exact staggered opacity/translation keyframes and linear easing are retained. The coordinated 2-second timeline is followed by a user-requested 3-second hold, repeating every 5 seconds. Reduced motion renders the initial pose without animation. The component is informational and not focusable. Code Connect and physical TV validation are not claimed.
+
 ## Library registration
 
 Storybook separates Foundations, Web, App, and TV. Existing component story IDs remain stable. App playback controls and Icon Button are React browser previews; they do not imply React Native coverage. The native Button is documented separately on App / Overview. TV Button is implemented in React; physical TV validation and remote-navigation integration are pending. Platform overview links are read from libraries.json.
@@ -50,4 +60,14 @@ Figma rejected publication because this library requires an Organization or Ente
 
 React Rewind implements App component 6528:555 in both sizes and directions with the four original SVG assets. Each activation plays one 400 ms cycle from 6529:43. The backward variant mirrors the authored clockwise rotation. Reduced motion skips the animation.
 
-TV Button activation feedback: a 100 ms press and 150 ms release animate the background overlay without dimming the label. Durations are shared tokens. Focus is retained, repeated activation cancels and restarts feedback, and reduced motion skips the animation. This timing is an explicit product behavior requested after the Figma implementation.
+TV Button activation feedback: an instant press and 150 ms release animate the background overlay without dimming the label. Durations are shared tokens. Focus is retained, repeated activation cancels and restarts feedback, and reduced motion skips the animation. This timing is an explicit product behavior requested after the Figma implementation.
+
+TV Button key holds activate on the first Enter/Space keydown only. Auto-repeat and native keyup activation are suppressed; the 150 ms feedback completes while the key remains held. Releasing and pressing again produces a new activation. Blur resets held-key tracking.
+
+Current TV Button motion: 100 ms focus fade in/out; 100 ms press and 150 ms release; scale 100% to 98% to 100% over 200 ms total. Held keys still activate once. Reduced motion skips fades and scaling.
+
+## TVOnScreenKeyboard
+
+React implementation of TV component 8568:270, Android TV OSK. Source assets, dimensions, and colors are preserved in the component and tvOnScreenKeyboard tokens. Storybook includes focused, selected-range, prefilled, disabled, shifted, symbols, and empty-suggestions cases. The behavior contract is maintained in [TVOnScreenKeyboard.md](../docs/components/TVOnScreenKeyboard.md), with verification and integration status in [TVOnScreenKeyboard.status.json](../docs/components/TVOnScreenKeyboard.status.json). Physical TV verification and onboarding integration are pending separate work.
+
+TV input/OSK browser contract v1: separate TVInputField and TVOnScreenKeyboard components compose through useTVKeyboardForm and TVKeyboardPanel. Sequential Submit, final focus, independent values/carets and password masking are documented in docs/components/TVKeyboardForm.md and verified in the Multiple Fields story. Physical-TV validation and onboarding integration remain separate.

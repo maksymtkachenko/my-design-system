@@ -5,6 +5,10 @@ const repository = 'https://github.com/maksymtkachenko/my-design-system/blob/mai
 const libraryUrl = (library: string) => libraries.libraries.find(item => item.library === library)?.url;
 
 const componentCoverage = [
+  { id: 'tv-components-on-screen-keyboard', platform: 'TV', name: 'On Screen Keyboard', status: 'React implementation; physical TV verification pending', source: 'packages/react/src/tv/TVOnScreenKeyboard.tsx', library: 'tv', node: '8568-270', note: 'Email keyboard with directional focus, controlled text editing, and domain suggestions. Behavior specification and status are maintained in docs/components/TVOnScreenKeyboard.md and its sibling status JSON. Onboarding integration requires a separate request.' },
+  { id: 'tv-components-input-field', platform: 'TV', name: 'Input Field', status: 'React implementation', source: 'packages/react/src/tv/TVInputField.tsx', library: 'tv', node: '8554-697', note: 'Accessible email input with the authored 150 ms outline, background, and floating-label focus transition. Native keyboard availability depends on the host platform.' },
+  { id: 'tv-components-checkbox', platform: 'TV', name: 'Checkbox', status: 'React implementation', source: 'packages/react/src/tv/TVCheckbox.tsx', library: 'tv', figmaUrl: 'https://www.figma.com/design/zJgkYxTURYMKRkXpZ5YWMB', node: '97-227', note: 'Email-screen checkbox item with the original checked SVG. Unchecked and focus appearances are interaction additions; Enter and Space toggle the native input.' },
+  { id: 'tv-components-navigation-hint', platform: 'TV', name: 'Navigation Hint', status: 'React implementation', source: 'packages/react/src/tv/NavigationHint.tsx', library: 'tv', figmaUrl: 'https://www.figma.com/design/zJgkYxTURYMKRkXpZ5YWMB', node: '104-472', note: 'Informational prompt from the Onboarding prototype. Original chevrons follow the authored 2-second motion timeline, followed by a 3-second rest. Not focusable; reduced motion stays static.' },
   { id: 'tv-components-button', platform: 'TV', name: 'Button', status: 'React implementation; TV device validation pending', source: 'packages/react/src/tv/TVButton.tsx', library: 'tv', node: '8518-1276', note: 'TV design with browser-driven focus and press states. Directional remote navigation belongs to the consuming TV application; physical TV validation is pending.' },
   { id: 'components-button', platform: 'Web', name: 'Button', status: 'Implemented in React', source: 'packages/react/src/Button.tsx', library: 'web', node: '475-66', note: 'Browser implementation with mouse, keyboard, focus, loading, and disabled states.' },
   { id: 'components-icon-button', platform: 'App', name: 'Icon Button', status: 'React interaction demo', source: 'packages/react/src/components/IconButton.tsx', library: 'app', note: 'Browser preview of a touch-oriented interaction. React Native implementation is not available; the exact Figma component mapping is not registered.' },
@@ -15,12 +19,12 @@ const componentCoverage = [
 export function PlatformNotice({ storyId }: { storyId: string }) {
   const component = componentCoverage.find(item => storyId.startsWith(item.id + '--'));
   if (!component) return null;
-  const figma = libraryUrl(component.library);
+  const figma = 'figmaUrl' in component ? component.figmaUrl : libraryUrl(component.library);
   return <aside className="platform-notice" aria-label="Platform and implementation status">
     <div><strong>{component.platform}</strong><span className="platform-status">{component.status}</span></div>
     <p>{component.note}</p>
     <nav aria-label="Component references">
-      <a href={figma && `${figma}${'node' in component ? `?node-id=${component.node}` : ''}`} target="_blank" rel="noreferrer">Figma {component.platform} library</a>
+      <a href={figma && `${figma}${'node' in component ? `?node-id=${component.node}` : ''}`} target="_blank" rel="noreferrer">{'figmaUrl' in component ? 'Figma design source' : `Figma ${component.platform} library`}</a>
       <a href={repository + component.source} target="_blank" rel="noreferrer">Implementation source</a>
     </nav>
   </aside>;

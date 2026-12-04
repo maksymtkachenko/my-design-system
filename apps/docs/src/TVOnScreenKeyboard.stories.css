@@ -1,0 +1,5 @@
+.keyboard-story { display: grid; gap: 16px; padding-block: 24px; width: 738px; color: var(--mds-color-content-primary-inverse); }
+.keyboard-story[data-tv-active='true'], .keyboard-story[data-tv-active='true'] * { cursor: none; }
+.keyboard-story output { min-height: 24px; font: 500 16px var(--mds-font-tv), sans-serif; }
+
+.testing-stage:has(.keyboard-story[data-tv-active='true']) { cursor: none; }

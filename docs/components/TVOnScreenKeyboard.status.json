@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "component": "TVOnScreenKeyboard",
+  "source": {
+    "fileKey": "VcHiHVsMNbOJF3SkXeBbbw",
+    "nodeId": "8568:270",
+    "name": "Android TV OSK"
+  },
+  "implementation": "packages/react/src/tv/TVOnScreenKeyboard.tsx",
+  "behaviorSpecification": "docs/components/TVOnScreenKeyboard.md",
+  "storybook": "tv-components-on-screen-keyboard--focused",
+  "status": "v1_browser_verified",
+  "verification": {
+    "browser": "passed",
+    "visual": "passed",
+    "physicalTV": "pending",
+    "lastVerified": "2026-12-03",
+    "commands": [
+      "npm run check",
+      "npm test",
+      "npm run figma:parse",
+      "npm run test:browser"
+    ],
+    "unitTestsPassed": 5,
+    "browserTestsPassed": 39,
+    "keyboardBrowserTestsPassed": 18,
+    "visualEvidence": "v1 multi-field browser tests verify no panel closing between fields, final focus, independent values and carets, Back/reopen, password masking and rapid controlled input. Prior authored key geometry and state rendering remain covered.",
+    "focusedBrowserTestsPassed": 22
+  },
+  "integration": {
+    "onboarding": "not_requested"
+  },
+  "designApproval": {
+    "symbolsPage": "proposed",
+    "iconKeyFocusAndDisabledStates": "focus and pressed from updated Figma variants; shared special-key treatment for Backspace; disabled opacity remains implementation addition"
+  },
+  "interactionMode": "keyboard_only",
+  "previewInputComponent": "TVInputField",
+  "previewBehavior": {
+    "inputEntry": "click or Tab focuses the field and hides the pointer",
+    "oskOpening": "Enter; upward slide; 400ms; initial Q focus",
+    "oskClosing": "B, Escape, BrowserBack, or Submit; downward slide; 400ms",
+    "focusWhileOpen": "keyboard-contained; input retains visual focus and blinking caret",
+    "backMapping": [
+      "Escape",
+      "BrowserBack",
+      "b",
+      "B"
+    ],
+    "openingStability": "Q focus prevents scrolling; overflow clip keeps the dock from scrolling during the transform transition.",
+    "caretVisibility": "Visible only while OSK is open. Closed/dismissed field can retain focus without a native or mirrored caret."
+  },
+  "keyStateMotion": "Each tap: 50ms Focused to Pressed, then automatic 50ms return to Focused. Release does not truncate feedback; holds do not repeat activation or text. Reduced motion: instant.",
+  "backspaceHold": "Delete immediately; repeat after 400ms every 120ms; clear entire value after 2000ms. Stop on release, focus change, blur, disable and unmount.",
+  "horizontalNavigation": "Left and Right wrap within each row.",
+  "verticalNavigation": "Up and Down wrap between first and last nonempty rows, preserving the preferred horizontal position.",
+  "domainSelection": "Selecting or replacing a suggested domain moves the caret immediately before @. Further input extends the local part and preserves the domain.",
+  "contractVersion": "1.0.0",
+  "integrationAPI": {
+    "guide": "docs/components/TVKeyboardForm.md",
+    "panel": "TVKeyboardPanel",
+    "multiFieldStory": "tv-components-on-screen-keyboard--multiple-fields",
+    "controller": "useTVKeyboardForm",
+    "submit": "Next enabled field without closing; final field closes and focuses completionFocusRef; arrow retained."
+  }
+}

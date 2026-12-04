@@ -29,6 +29,8 @@ Existing component story IDs are explicitly preserved so previously shared Story
 
 ## Packages
 
+TV input and on-screen keyboard **v1** provide a reusable multi-field controller: [`useTVKeyboardForm` integration guide](docs/components/TVKeyboardForm.md). Try **TV → Components → On Screen Keyboard → Multiple Fields** locally. Submit advances fields without closing OSK; the final Submit closes it and moves focus to an explicit destination. These APIs are available in the workspace package; registry publication remains separate.
+
 | Package | Purpose |
 | --- | --- |
 | `@mds/tokens` | Approved token subset, generated JavaScript, TypeScript declarations, and CSS variables |
@@ -109,3 +111,13 @@ The initial npm audit reported seven findings in the Code Connect development-to
 Storybook configuration lives in `.storybook`; component stories live alongside the reference content in `apps/docs/src`. Use Controls for component props, Actions to observe callbacks, and the Background toolbar for Black (default), White, Colorful, or Colorful (moving). Play/Pause uses the Figma-authored 6 px background blur across all sizes and states. Each component has usage guidelines and generated documentation with source examples. Foundations contains shared tokens and the searchable icon catalog.
 
 GitHub Actions verifies the static Storybook and publishes `apps/docs/dist` to the existing GitHub Pages URL. No Storybook or Chromatic account is required.
+
+## Navigation Hint
+
+`NavigationHint` is the non-focusable TV navigation cue from Figma Prototypes 104:472. Import it from `@mds/react` with the shared stylesheet. Storybook lists it under TV / Components / Navigation Hint. The original chevrons animate for 2 seconds, rest for 3 seconds, and repeat; reduced motion shows the resting pose. Onboarding composes this shared component rather than duplicating it.
+
+```tsx
+import { NavigationHint } from '@mds/react';
+
+<NavigationHint text="Press DOWN to explore packages" />
+```
