@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "component": "TVSpinner",
+  "source": {
+    "fileKey": "VcHiHVsMNbOJF3SkXeBbbw",
+    "nodeId": "8575:630"
+  },
+  "implementation": "packages/react/src/tv/TVSpinner.tsx",
+  "behaviorSpecification": "docs/components/TVSpinner.md",
+  "storybook": "tv-components-spinner-loader--large",
+  "status": "implemented_native_motion_verified",
+  "verification": {
+    "lastVerified": "2026-12-04",
+    "browser": "passed",
+    "componentBrowserTestsPassed": 5,
+    "visual": "passed: both sizes compared with twelve native Figma video frames at 0, 1, 2, 3, 4, 5 seconds",
+    "physicalTV": "pending",
+    "regression": "Build and TypeScript passed; 7 unit tests passed; 44 browser tests passed in parallel, including 5 spinner tests and twelve native Figma reference frames; Code Connect parse passed."
+  },
+  "motion": {
+    "durationMs": 6000,
+    "backDegrees": 360,
+    "frontDegrees": 1440,
+    "easing": "linear",
+    "loop": true,
+    "angleEasing": [
+      0.5,
+      0,
+      0.5,
+      1
+    ],
+    "keyframeTimesSeconds": [
+      0,
+      1.855877,
+      3.223194,
+      4.713082,
+      6
+    ],
+    "arcStartDegrees": [
+      0,
+      0,
+      180,
+      180,
+      358
+    ],
+    "arcEndRadians": [
+      0.18849551677703857,
+      3.3929200172424316,
+      3.4054858684539795,
+      6.622478485107422,
+      6.436774253845215
+    ]
+  },
+  "integration": {
+    "prototype": "not_modified",
+    "package": "@mds/react",
+    "export": "TVSpinner"
+  }
+}

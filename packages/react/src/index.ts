@@ -26,3 +26,5 @@ export { useTVKeyboardForm } from './tv/useTVKeyboardForm.js';
 export type { TVKeyboardFormField, TVKeyboardFormOptions } from './tv/useTVKeyboardForm.js';
 export { TVKeyboardPanel } from './tv/TVKeyboardPanel.js';
 export type { TVKeyboardPanelProps } from './tv/TVKeyboardPanel.js';
+export { TVSpinner } from './tv/TVSpinner.js';
+export type { TVSpinnerProps } from './tv/TVSpinner.js';

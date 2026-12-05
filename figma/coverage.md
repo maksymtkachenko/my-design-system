@@ -66,6 +66,10 @@ TV Button key holds activate on the first Enter/Space keydown only. Auto-repeat 
 
 Current TV Button motion: 100 ms focus fade in/out; 100 ms press and 150 ms release; scale 100% to 98% to 100% over 200 ms total. Held keys still activate once. Reduced motion skips fades and scaling.
 
+## TVSpinner
+
+TV Spinner Loader 8575:630 is implemented as `TVSpinner` in `@mds/react`. Both sizes preserve the authored geometry and six-second coordinated motion. The animated front now includes native Arc Start/Arc Sweep tracks omitted by MCP codegen; the original back SVG and static front SVG remain intact. Twelve native video reference frames cover both sizes. Storybook includes size, decorative and loading lifecycle cases. Usage and verification live in `docs/components/TVSpinner.md` and its status JSON; physical TV verification remains pending.
+
 ## TVOnScreenKeyboard
 
 React implementation of TV component 8568:270, Android TV OSK. Source assets, dimensions, and colors are preserved in the component and tvOnScreenKeyboard tokens. Storybook includes focused, selected-range, prefilled, disabled, shifted, symbols, and empty-suggestions cases. The behavior contract is maintained in [TVOnScreenKeyboard.md](../docs/components/TVOnScreenKeyboard.md), with verification and integration status in [TVOnScreenKeyboard.status.json](../docs/components/TVOnScreenKeyboard.status.json). Physical TV verification and onboarding integration are pending separate work.

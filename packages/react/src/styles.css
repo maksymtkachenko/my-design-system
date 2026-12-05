@@ -1,5 +1,11 @@
 @import '@mds/tokens/styles.css';
 
+.mds-tv-spinner { position: relative; display: inline-block; flex-shrink: 0; overflow: clip; vertical-align: middle; }
+.mds-tv-spinner--large { width: var(--mds-tv-spinner-large-size); height: var(--mds-tv-spinner-large-size); }
+.mds-tv-spinner--medium { width: var(--mds-tv-spinner-medium-size); height: var(--mds-tv-spinner-medium-size); }
+.mds-tv-spinner__layer { position: absolute; inset: 0; display: block; transform-origin: 50% 50%; }
+.mds-tv-spinner__layer img { position: absolute; display: block; max-width: none; }
+
 .mds-tv-input-field { position: relative; width: 100%; min-width: 120px; height: var(--mds-tv-input-field-height); font-family: var(--mds-font-tv), sans-serif; }
 .mds-tv-input-field__surface { position: absolute; inset: 0; border: 0 solid var(--mds-color-border-focus-tv); border-radius: var(--mds-radius-s); box-sizing: border-box; }
 .mds-tv-input-field__label { position: absolute; left: var(--mds-tv-input-field-label-left); top: var(--mds-tv-input-field-label-top); width: var(--mds-tv-input-field-label-width); height: var(--mds-tv-input-field-label-line-height); font-size: var(--mds-tv-input-field-label-size); line-height: var(--mds-tv-input-field-label-line-height); font-weight: 400; color: var(--mds-color-content-tertiary-inverse); pointer-events: none; }
